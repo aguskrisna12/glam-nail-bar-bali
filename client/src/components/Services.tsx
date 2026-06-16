@@ -84,7 +84,15 @@ export default function Services() {
                   <span className="text-lg font-semibold text-primary">
                     {service.price}
                   </span>
-                  <button className="text-primary hover:text-primary/80 font-semibold transition-colors">
+                  <button
+                    onClick={() => {
+                      const element = document.getElementById('reservation');
+                      if (element) {
+                        element.scrollIntoView({ behavior: 'smooth' });
+                      }
+                    }}
+                    className="text-primary hover:text-primary/80 font-semibold transition-colors cursor-pointer"
+                  >
                     Learn More →
                   </button>
                 </div>

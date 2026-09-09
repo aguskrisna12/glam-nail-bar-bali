@@ -1,149 +1,89 @@
-import { Sparkles, Palette, Heart, Zap } from 'lucide-react';
-
-const services = [
-  {
-    id: 1,
-    name: 'Classic Gel Manicure',
-    description: 'Timeless elegance with our curated collection of premium gel polishes. Perfect for those seeking understated sophistication and lasting beauty.',
-    price: 'Rp 150,000',
-    duration: '45 mins',
-    icon: Sparkles,
-  },
-  {
-    id: 2,
-    name: 'Nail Art Design',
-    description: 'Custom artistic creations tailored to your vision. From minimalist geometry to intricate hand-painted designs, we bring your imagination to life.',
-    price: 'Rp 200,000+',
-    duration: '60-90 mins',
-    icon: Palette,
-  },
-  {
-    id: 3,
-    name: 'Gel Extensions',
-    description: 'Build beautiful, resilient nails with our advanced gel extension technique. Achieve the length and strength you desire with stunning results.',
-    price: 'Rp 250,000+',
-    duration: '90 mins',
-    icon: Heart,
-  },
-  {
-    id: 4,
-    name: 'Express Refresh',
-    description: 'Quick maintenance service for your existing gel nails. Keep your manicure pristine between appointments with our efficient touch-up service.',
-    price: 'Rp 100,000',
-    duration: '30 mins',
-    icon: Zap,
-  },
-];
+import { ArrowUpRight } from "lucide-react";
+import { serviceGroups } from "@shared/services";
 
 export default function Services() {
   return (
-    <section id="services" className="py-16 md:py-24 bg-background">
+    <section
+      id="services"
+      tabIndex={-1}
+      className="bg-[#f3ece5] py-16 md:py-24"
+    >
       <div className="container">
-        {/* Section Header */}
-        <div className="max-w-2xl mx-auto text-center mb-12 md:mb-16">
-          <p className="text-primary font-semibold tracking-widest uppercase text-sm mb-4">
-            Our Services
+        <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-primary">
+            Price Menu
           </p>
-          <h2 className="text-elegant text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Crafted for Your Beauty
+          <h2 className="text-elegant mb-6 text-4xl font-bold text-foreground md:text-5xl">
+            Nail Treatments &amp; Prices
           </h2>
-          <p className="text-lg text-foreground/70">
-            Each service is designed with intention, executed with precision, and delivered with care. Discover the perfect treatment for your unique style.
+          <p className="text-lg text-foreground/75">
+            Choose a simple gel finish, a little extra care or added length. All
+            prices are in Indonesian rupiah.
           </p>
         </div>
 
-        {/* Services Grid - Staggered Layout */}
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <div
-                key={service.id}
-                className="card-elegant group"
-                style={{
-                  animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`,
-                }}
+        <div className="mx-auto max-w-5xl space-y-6">
+          {serviceGroups.map(group => (
+            <section
+              key={group.name}
+              aria-labelledby={
+                "price-group-" + group.name.toLowerCase().replaceAll(" ", "-")
+              }
+              className="rounded-2xl border border-primary/10 bg-background p-5 shadow-sm sm:p-7 md:p-8"
+            >
+              <h3
+                id={
+                  "price-group-" + group.name.toLowerCase().replaceAll(" ", "-")
+                }
+                className="text-elegant mb-2 text-2xl font-bold text-primary md:text-3xl"
               >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
-                    <Icon className="text-primary" size={24} />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-foreground mb-1">
-                      {service.name}
-                    </h3>
-                    <p className="text-sm text-foreground/60">{service.duration}</p>
-                  </div>
-                </div>
-
-                <p className="text-foreground/70 mb-6 leading-relaxed">
-                  {service.description}
-                </p>
-
-                <div className="flex items-center justify-between pt-4 border-t border-border">
-                  <span className="text-lg font-semibold text-primary">
-                    {service.price}
-                  </span>
-                  <button
-                    onClick={() => {
-                      const element = document.getElementById('reservation');
-                      if (element) {
-                        element.scrollIntoView({ behavior: 'smooth' });
-                      }
-                    }}
-                    className="text-primary hover:text-primary/80 font-semibold transition-colors cursor-pointer"
+                {group.name}
+              </h3>
+              <div className="divide-y divide-border">
+                {group.services.map(service => (
+                  <div
+                    key={service.name}
+                    className="grid gap-2 py-5 first:pt-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-8"
                   >
-                    Learn More →
-                  </button>
-                </div>
+                    <div>
+                      <h4 className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-foreground sm:text-base">
+                        {service.name}
+                      </h4>
+                      {service.description && (
+                        <p className="mt-1 max-w-3xl text-sm italic leading-6 text-foreground/70">
+                          {service.description}
+                        </p>
+                      )}
+                    </div>
+                    <p className="whitespace-nowrap text-base font-semibold tabular-nums text-primary sm:text-right">
+                      {service.price}
+                    </p>
+                  </div>
+                ))}
               </div>
-            );
-          })}
+            </section>
+          ))}
         </div>
 
-        {/* Why Choose Section */}
-        <div className="mt-12 md:mt-16 p-6 md:p-8 bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl border border-border/50">
-          <h3 className="text-elegant text-2xl font-bold text-foreground mb-6">
-            Why Glam Nail Bar?
-          </h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="flex gap-3">
-              <span className="text-primary font-bold text-lg flex-shrink-0">✓</span>
-              <div>
-                <p className="font-semibold text-foreground">Premium Selection</p>
-                <p className="text-sm text-foreground/60">Curated gel polishes and materials from trusted brands</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <span className="text-primary font-bold text-lg flex-shrink-0">✓</span>
-              <div>
-                <p className="font-semibold text-foreground">Expert Technicians</p>
-                <p className="text-sm text-foreground/60">Certified professionals with extensive experience</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <span className="text-primary font-bold text-lg flex-shrink-0">✓</span>
-              <div>
-                <p className="font-semibold text-foreground">Serene Sanctuary</p>
-                <p className="text-sm text-foreground/60">Thoughtfully designed space for relaxation</p>
-              </div>
-            </div>
+        <div className="mx-auto mt-8 flex max-w-5xl flex-col items-center justify-between gap-5 rounded-2xl bg-primary px-6 py-6 text-center text-primary-foreground sm:flex-row sm:text-left md:px-8">
+          <div>
+            <h3 className="font-sans text-lg font-semibold">
+              Ready to plan your visit?
+            </h3>
+            <p className="mt-1 text-sm text-primary-foreground/85">
+              Choose a treatment below and we will confirm availability on
+              WhatsApp.
+            </p>
           </div>
+          <a
+            href="#reservation"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-background px-5 py-3 text-sm font-semibold text-primary hover:bg-background/90"
+          >
+            Book an Appointment
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
       </div>
-
-      <style>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </section>
   );
 }

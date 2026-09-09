@@ -1,10 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Montserrat:wght@400;500;600;700&display=swap');
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: "Montserrat", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -45,86 +45,108 @@
 
 :root {
   /* Glam Nail Bar Color Palette */
-  --primary: #5E2A11;
-  --primary-foreground: #DFCCBE;
+  --primary: #5e2a11;
+  --primary-foreground: #dfccbe;
   --secondary: #755848;
-  --secondary-foreground: #DFCCBE;
-  --accent: #917A6C;
-  --accent-foreground: #DFCCBE;
-  --muted: #AB988A;
-  --muted-foreground: #5E2A11;
-  --sidebar-primary: #5E2A11;
-  --sidebar-primary-foreground: #DFCCBE;
-  --chart-1: #5E2A11;
+  --secondary-foreground: #dfccbe;
+  --accent: #917a6c;
+  --accent-foreground: #dfccbe;
+  --muted: #ab988a;
+  --muted-foreground: #5e2a11;
+  --sidebar-primary: #5e2a11;
+  --sidebar-primary-foreground: #dfccbe;
+  --chart-1: #5e2a11;
   --chart-2: #755848;
-  --chart-3: #917A6C;
-  --chart-4: #AB988A;
-  --chart-5: #DFCCBE;
+  --chart-3: #917a6c;
+  --chart-4: #ab988a;
+  --chart-5: #dfccbe;
   --radius: 0.5rem;
-  --background: #FEFDFB;
-  --foreground: #2D1810;
-  --card: #FFFFFF;
-  --card-foreground: #2D1810;
-  --popover: #FFFFFF;
-  --popover-foreground: #2D1810;
-  --destructive: #DC2626;
-  --destructive-foreground: #FEFDFB;
-  --border: #E8DFD5;
-  --input: #F5F1ED;
-  --ring: #5E2A11;
-  --sidebar: #FEFDFB;
-  --sidebar-foreground: #2D1810;
-  --sidebar-accent: #5E2A11;
-  --sidebar-accent-foreground: #DFCCBE;
-  --sidebar-border: #E8DFD5;
-  --sidebar-ring: #5E2A11;
+  --background: #fefdfb;
+  --foreground: #2d1810;
+  --card: #ffffff;
+  --card-foreground: #2d1810;
+  --popover: #ffffff;
+  --popover-foreground: #2d1810;
+  --destructive: #dc2626;
+  --destructive-foreground: #fefdfb;
+  --border: #e8dfd5;
+  --input: #f5f1ed;
+  --ring: #5e2a11;
+  --sidebar: #fefdfb;
+  --sidebar-foreground: #2d1810;
+  --sidebar-accent: #5e2a11;
+  --sidebar-accent-foreground: #dfccbe;
+  --sidebar-border: #e8dfd5;
+  --sidebar-ring: #5e2a11;
 }
 
 .dark {
-  --primary: #5E2A11;
-  --primary-foreground: #DFCCBE;
-  --sidebar-primary: #5E2A11;
-  --sidebar-primary-foreground: #DFCCBE;
-  --background: #1A0F0A;
-  --foreground: #FEFDFB;
-  --card: #2D1810;
-  --card-foreground: #FEFDFB;
-  --popover: #2D1810;
-  --popover-foreground: #FEFDFB;
+  --primary: #5e2a11;
+  --primary-foreground: #dfccbe;
+  --sidebar-primary: #5e2a11;
+  --sidebar-primary-foreground: #dfccbe;
+  --background: #1a0f0a;
+  --foreground: #fefdfb;
+  --card: #2d1810;
+  --card-foreground: #fefdfb;
+  --popover: #2d1810;
+  --popover-foreground: #fefdfb;
   --secondary: #755848;
-  --secondary-foreground: #DFCCBE;
-  --muted: #AB988A;
-  --muted-foreground: #DFCCBE;
-  --accent: #917A6C;
-  --accent-foreground: #FEFDFB;
-  --destructive: #EF4444;
-  --destructive-foreground: #1A0F0A;
-  --border: #3D2A1F;
-  --input: #2D1810;
-  --ring: #DFCCBE;
-  --chart-1: #5E2A11;
+  --secondary-foreground: #dfccbe;
+  --muted: #ab988a;
+  --muted-foreground: #dfccbe;
+  --accent: #917a6c;
+  --accent-foreground: #fefdfb;
+  --destructive: #ef4444;
+  --destructive-foreground: #1a0f0a;
+  --border: #3d2a1f;
+  --input: #2d1810;
+  --ring: #dfccbe;
+  --chart-1: #5e2a11;
   --chart-2: #755848;
-  --chart-3: #917A6C;
-  --chart-4: #AB988A;
-  --chart-5: #DFCCBE;
-  --sidebar: #1A0F0A;
-  --sidebar-foreground: #FEFDFB;
-  --sidebar-accent: #5E2A11;
-  --sidebar-accent-foreground: #DFCCBE;
-  --sidebar-border: #3D2A1F;
-  --sidebar-ring: #DFCCBE;
+  --chart-3: #917a6c;
+  --chart-4: #ab988a;
+  --chart-5: #dfccbe;
+  --sidebar: #1a0f0a;
+  --sidebar-foreground: #fefdfb;
+  --sidebar-accent: #5e2a11;
+  --sidebar-accent-foreground: #dfccbe;
+  --sidebar-border: #3d2a1f;
+  --sidebar-ring: #dfccbe;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  section[id] {
+    scroll-margin-top: 1rem;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+  p {
+    line-height: 1.75;
+  }
+  img {
+    max-width: 100%;
+  }
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
   }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cormorant Garamond', serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Cormorant Garamond", serif;
     font-weight: 700;
   }
   h1 {
@@ -150,7 +172,11 @@
     @apply cursor-pointer;
   }
   /* Smooth transitions for interactive elements */
-  button, a, input, select, textarea {
+  button,
+  a,
+  input,
+  select,
+  textarea {
     transition: all 200ms ease-out;
   }
 }
@@ -184,7 +210,7 @@
 
   /* Glam Nail Bar Custom Styles */
   .btn-primary {
-    @apply bg-primary text-primary-foreground active:scale-95;
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-primary text-primary-foreground active:scale-95;
     box-shadow: 0 4px 12px rgba(94, 42, 17, 0.15);
     transition: all 200ms ease-out;
   }
@@ -200,7 +226,7 @@
     transition: all 200ms ease-out;
   }
 
-  .card-elegant:hover {
+  #services .card-elegant:hover {
     box-shadow: 0 12px 24px rgba(94, 42, 17, 0.12);
     transform: translateY(-4px);
   }
@@ -211,7 +237,7 @@
   }
 
   .text-elegant {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: "Cormorant Garamond", serif;
   }
 
   @media (min-width: 640px) {
@@ -227,5 +253,32 @@
       padding-right: 2rem;
       max-width: 1280px; /* Standard content width */
     }
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -6rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--background);
+  color: var(--primary);
+  border: 1px solid;
+  border-radius: 0.5rem;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

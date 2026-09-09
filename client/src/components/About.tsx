@@ -1,13 +1,17 @@
 export default function About() {
   return (
-    <section id="about" className="py-16 md:py-24 bg-background">
+    <section id="about" tabIndex={-1} className="py-16 md:py-24 bg-background">
       <div className="container">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           {/* Left Image */}
-          <div className="relative h-96 md:h-full min-h-96 rounded-2xl overflow-hidden order-2 md:order-1 shadow-lg">
+          <div className="relative aspect-square rounded-2xl overflow-hidden order-2 md:order-1 shadow-lg">
             <img
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663765679768/ap5Z4LG47G8soDk7AtLRet/salon-interior-Jr4gi3Bn2Gzg5FsuUPKCZa.webp"
-              alt="Glam Nail Bar luxury salon interior in Bali"
+              src="/images/about-pink-manicure.webp"
+              width={640}
+              height={640}
+              loading="lazy"
+              decoding="async"
+              alt="Soft pink manicure created by Glam Nail Bar"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
@@ -25,41 +29,59 @@ export default function About() {
             </div>
 
             <p className="text-lg text-foreground/70 leading-relaxed">
-              Glam Nail Bar was founded with a singular vision: to elevate nail artistry to an art form. We believe that beauty is not merely about appearance—it's about the experience, the care, and the artistry that goes into every moment.
+              At Glam Nail Bar, a manicure is a moment to slow down. Our Bali
+              studio brings together thoughtful nail artistry and attentive
+              care, with designs shaped around your personal style.
             </p>
 
             <p className="text-lg text-foreground/70 leading-relaxed">
-              Our team of certified nail technicians combines technical mastery with genuine passion. We curate every detail—from premium gel formulations to the serene ambiance of our salon—to ensure that each visit becomes a cherished ritual of self-care and transformation.
+              From soft, everyday gel nails to expressive hand-painted details,
+              we take care with every finish. Visits are by appointment, so we
+              can give your nails the time and attention they deserve.
             </p>
 
             {/* Values */}
-            <div className="grid grid-cols-2 gap-6 pt-6">
+            <div className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-6 pt-6">
               <div className="space-y-2">
-                <h3 className="font-semibold text-foreground text-lg">Quality</h3>
-                <p className="text-sm text-foreground/60">Premium products and expert craftsmanship</p>
+                <h3 className="font-semibold text-foreground text-lg">
+                  Quality
+                </h3>
+                <p className="text-sm text-foreground/75">
+                  Carefully finished gel nails
+                </p>
               </div>
               <div className="space-y-2">
                 <h3 className="font-semibold text-foreground text-lg">Care</h3>
-                <p className="text-sm text-foreground/60">Personalized attention for each client</p>
+                <p className="text-sm text-foreground/75">
+                  Personalized attention for each client
+                </p>
               </div>
               <div className="space-y-2">
-                <h3 className="font-semibold text-foreground text-lg">Artistry</h3>
-                <p className="text-sm text-foreground/60">Custom designs tailored to your vision</p>
+                <h3 className="font-semibold text-foreground text-lg">
+                  Artistry
+                </h3>
+                <p className="text-sm text-foreground/75">
+                  Custom designs tailored to your vision
+                </p>
               </div>
               <div className="space-y-2">
-                <h3 className="font-semibold text-foreground text-lg">Serenity</h3>
-                <p className="text-sm text-foreground/60">Tranquil space for your wellness</p>
+                <h3 className="font-semibold text-foreground text-lg">
+                  Serenity
+                </h3>
+                <p className="text-sm text-foreground/75">
+                  A moment to relax and unwind
+                </p>
               </div>
             </div>
 
             {/* CTA */}
             <div className="pt-6">
-              <button
-                onClick={() => document.getElementById('reservation')?.scrollIntoView({ behavior: 'smooth' })}
+              <a
+                href="#reservation"
                 className="btn-primary px-8 py-3 rounded-lg font-semibold"
               >
-                Experience the Difference
-              </button>
+                Plan Your Visit
+              </a>
             </div>
           </div>
         </div>

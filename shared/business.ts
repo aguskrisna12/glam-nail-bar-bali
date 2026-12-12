@@ -1,4 +1,5 @@
 export const business = {
+  siteUrl: "https://glamnailbar.web.id",
   name: "Glam Nail Bar",
   instagram: "https://www.instagram.com/glamnail.bar/",
   map: "https://maps.app.goo.gl/yD57ZTzVbySTcQ4dA",

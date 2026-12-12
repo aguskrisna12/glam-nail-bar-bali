@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { business } from "@shared/business";
 import { createBookingUrl } from "@shared/booking";
@@ -8,12 +8,18 @@ const inputClass =
 
 export default function ReservationForm() {
   const [messageUrl, setMessageUrl] = useState("");
-  const today = new Date();
-  const minDate = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, "0"),
-    String(today.getDate()).padStart(2, "0"),
-  ].join("-");
+  const [minDate, setMinDate] = useState("");
+  useEffect(() => {
+    // Derive this on the visitor's device, rather than freezing the build date.
+    setMinDate(
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Makassar",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date())
+    );
+  }, []);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

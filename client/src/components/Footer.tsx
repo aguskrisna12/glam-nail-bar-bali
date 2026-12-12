@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin, Instagram } from "lucide-react";
+import { ArrowUpRight, MapPin, Instagram, Phone } from "lucide-react";
 import { business } from "@shared/business";
 import BrandLogo from "./BrandLogo";
 
@@ -30,6 +30,13 @@ export default function Footer() {
           </div>
           <div className="space-y-3 md:pt-4">
             <h2 className="font-sans text-base font-semibold">Location</h2>
+            <p className="text-sm text-foreground/80">Bali, Indonesia</p>
+            <a
+              href={"tel:+" + business.whatsapp}
+              className="flex min-h-11 items-center gap-2 text-sm text-primary hover:underline underline-offset-4"
+            >
+              <Phone size={18} aria-hidden="true" /> {business.phone}
+            </a>
             <a
               href={business.map}
               target="_blank"
@@ -51,7 +58,9 @@ export default function Footer() {
           </div>
         </div>
         <p className="mt-8 border-t border-primary/15 pt-6 text-xs leading-6 text-foreground/75">
-          &copy; {new Date().getFullYear()} Glam Nail Bar. All rights reserved.
+          &copy;{" "}
+          <span suppressHydrationWarning>{new Date().getFullYear()}</span> Glam
+          Nail Bar. All rights reserved.
         </p>
       </div>
     </footer>

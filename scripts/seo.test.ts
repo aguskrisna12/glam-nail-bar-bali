@@ -26,14 +26,24 @@ function output(siteUrl = "") {
 }
 
 describe("SEO output", () => {
-  it("does not invent a production URL, opening hours, or address", () => {
+  it("defaults to the confirmed production domain without inventing business details", () => {
     const { tags, assets, schema } = output();
-    expect(tags.some(tag => tag.attrs?.rel === "canonical")).toBe(false);
-    expect(assets.some(asset => asset.fileName === "sitemap.xml")).toBe(false);
+    expect(tags.find(tag => tag.attrs?.rel === "canonical")?.attrs?.href).toBe(
+      "https://glamnailbar.web.id/"
+    );
+    expect(
+      assets.find(asset => asset.fileName === "sitemap.xml")?.source
+    ).toContain("<loc>https://glamnailbar.web.id/</loc>");
+    expect(
+      assets.find(asset => asset.fileName === "robots.txt")?.source
+    ).toContain("Sitemap: https://glamnailbar.web.id/sitemap.xml");
+    expect(schema.url).toBe("https://glamnailbar.web.id/");
+    expect(schema.image).toBe(
+      "https://glamnailbar.web.id/images/hero-red-nail-art.jpg"
+    );
     expect(schema["@type"]).toBe("BeautySalon");
     expect(schema.telephone).toBe("+6281239920697");
     for (const field of [
-      "url",
       "address",
       "email",
       "openingHours",

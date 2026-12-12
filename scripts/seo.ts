@@ -2,7 +2,7 @@ import type { Plugin } from "vite";
 import { business } from "../shared/business";
 
 export function seoPlugin(env: Record<string, string>): Plugin {
-  const configuredUrl = env.VITE_SITE_URL?.trim();
+  const configuredUrl = env.VITE_SITE_URL?.trim() || business.siteUrl;
   let siteUrl = "";
   if (configuredUrl) {
     const parsed = new URL(configuredUrl);

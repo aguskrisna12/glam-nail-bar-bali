@@ -30,7 +30,7 @@ export default function Footer() {
           </div>
           <div className="space-y-3 md:pt-4">
             <h2 className="font-sans text-base font-semibold">Location</h2>
-            <p className="text-sm text-foreground/80">Bali, Indonesia</p>
+            <p className="text-sm text-foreground/80">Dalung, Bali, Indonesia</p>
             <a
               href={"tel:+" + business.whatsapp}
               className="flex min-h-11 items-center gap-2 text-sm text-primary hover:underline underline-offset-4"

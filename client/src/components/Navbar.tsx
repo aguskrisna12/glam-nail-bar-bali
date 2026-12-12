@@ -6,6 +6,7 @@ const links = [
   ["services", "Price Menu"],
   ["gallery", "Gallery"],
   ["about", "About"],
+  ["location", "Location"],
   ["reservation", "Book a Visit"],
 ];
 

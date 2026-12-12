@@ -12,13 +12,13 @@ export default function Hero() {
                 Welcome to Glam Nail Bar
               </p>
               <h1 className="text-elegant text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-                Premium Nail Gel &amp;{" "}
-                <span className="text-primary">Nail Art in Bali</span>
+                <span lang="id">Nail Bar di Dalung</span>{" "}
+                <span className="text-primary">Nail Gel &amp; Nail Art</span>
               </h1>
               <p className="text-lg text-foreground/70 leading-relaxed max-w-lg">
                 Thoughtfully crafted nails, meticulous care and time to unwind.
                 Discover a look that feels like you at our appointment-only nail
-                studio in Bali.
+                studio in Dalung, Bali.
               </p>
             </div>
 
@@ -39,7 +39,7 @@ export default function Hero() {
             </div>
 
             <p className="border-t border-border pt-6 text-sm leading-7 text-foreground/75">
-              By appointment · Bali, Indonesia
+              By appointment · Dalung, Bali, Indonesia
               <br />
               Gel nails, personal touches and a moment for you.
             </p>

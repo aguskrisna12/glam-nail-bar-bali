@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Gallery from "@/components/Gallery";
 import About from "@/components/About";
+import Location from "@/components/Location";
 import WhatsAppBooking from "@/components/WhatsAppBooking";
 import Footer from "@/components/Footer";
 
@@ -18,6 +19,7 @@ export default function Home() {
         <Services />
         <Gallery />
         <About />
+        <Location />
         <WhatsAppBooking />
       </main>
       <Footer />

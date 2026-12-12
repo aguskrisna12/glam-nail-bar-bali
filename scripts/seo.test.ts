@@ -41,16 +41,52 @@ describe("SEO output", () => {
     expect(schema.image).toBe(
       "https://glamnailbar.web.id/images/hero-red-nail-art.jpg"
     );
-    expect(schema["@type"]).toBe("BeautySalon");
+    expect(schema["@type"]).toBe("NailSalon");
     expect(schema.telephone).toBe("+6281239920697");
-    for (const field of [
-      "address",
-      "email",
-      "openingHours",
-      "openingHoursSpecification",
-    ])
+    for (const field of ["email", "openingHours", "openingHoursSpecification"])
       expect(schema).not.toHaveProperty(field);
     expect(schema.sameAs).toEqual(["https://www.instagram.com/glamnail.bar/"]);
+  });
+
+  it("links the public salon location, website identity and correctly priced services", () => {
+    const { tags, schema } = output();
+    expect(schema.address).toMatchObject({
+      "@type": "PostalAddress",
+      streetAddress: "Jl. Tibung Sari No.51 B, Kwanji",
+      addressCountry: "ID",
+    });
+    expect(schema.geo).toMatchObject({
+      latitude: -8.6215116,
+      longitude: 115.1804996,
+    });
+    const website = tags
+      .filter(tag => tag.attrs?.type === "application/ld+json")
+      .map(tag => JSON.parse(tag.children!))
+      .find(item => item["@type"] === "WebSite");
+    expect(website.publisher["@id"]).toBe(schema["@id"]);
+    const offers = schema.hasOfferCatalog.itemListElement.flatMap(
+      (group: any) => group.itemListElement
+    );
+    expect(offers).toHaveLength(14);
+    expect(
+      offers.find((offer: any) => offer.itemOffered.name === "Basic Nail Gel")
+        .priceSpecification
+    ).toMatchObject({
+      price: 50000,
+      priceCurrency: "IDR",
+      unitText: "per treatment",
+    });
+    expect(
+      offers.find((offer: any) => offer.itemOffered.name === "Remove Nail Gel")
+        .priceSpecification
+    ).toMatchObject({
+      price: 3000,
+      priceCurrency: "IDR",
+      unitText: "per nail",
+    });
+    for (const offer of offers)
+      expect(offer.itemOffered.provider["@id"]).toBe(schema["@id"]);
+    expect(schema).not.toHaveProperty("aggregateRating");
   });
 
   it("generates consistent absolute URLs when a domain is configured", () => {

@@ -1,5 +1,6 @@
 import type { Plugin } from "vite";
 import { business } from "../shared/business";
+import { serviceGroups } from "../shared/services";
 
 export function seoPlugin(env: Record<string, string>): Plugin {
   const configuredUrl = env.VITE_SITE_URL?.trim() || business.siteUrl;
@@ -26,12 +27,50 @@ export function seoPlugin(env: Record<string, string>): Plugin {
     : "/images/hero-red-nail-art.jpg";
   const schema = {
     "@context": "https://schema.org",
-    "@type": "BeautySalon",
+    "@type": "NailSalon",
+    "@id": siteUrl + "#salon",
     name: business.name,
+    alternateName: "Glam Nail Bar Dalung",
     description: business.description,
     telephone: "+" + business.whatsapp,
     sameAs: [business.instagram],
     hasMap: business.map,
+    address: { "@type": "PostalAddress", ...business.address },
+    geo: { "@type": "GeoCoordinates", ...business.geo },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Nail treatments and prices",
+      url: siteUrl + "#services",
+      itemListElement: serviceGroups.map(group => ({
+        "@type": "OfferCatalog",
+        name: group.name,
+        itemListElement: group.services.map(service => ({
+          "@type": "Offer",
+          url: siteUrl + "#services",
+          itemOffered: {
+            "@type": "Service",
+            name: service.name,
+            ...(service.description
+              ? { description: service.description }
+              : {}),
+            provider: { "@id": siteUrl + "#salon" },
+          },
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            priceCurrency: "IDR",
+            price: Number(
+              service.price
+                .replace(/^Rp\s*/, "")
+                .split(" / ")[0]
+                .replaceAll(".", "")
+            ),
+            unitText: service.price.includes("/ nail")
+              ? "per nail"
+              : "per treatment",
+          },
+        })),
+      })),
+    },
     ...(siteUrl
       ? { url: siteUrl, image, logo: siteUrl + "glam-wordmark.webp" }
       : {}),
@@ -134,6 +173,20 @@ export function seoPlugin(env: Record<string, string>): Plugin {
           tag: "script",
           attrs: { type: "application/ld+json" },
           children: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          injectTo: "head",
+        },
+        {
+          tag: "script",
+          attrs: { type: "application/ld+json" },
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": siteUrl + "#website",
+            name: business.name,
+            alternateName: "Glam Nail Bar Dalung",
+            url: siteUrl,
+            publisher: { "@id": siteUrl + "#salon" },
+          }).replace(/</g, "\\u003c"),
           injectTo: "head",
         },
         ...(siteUrl
